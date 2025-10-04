@@ -1,0 +1,66 @@
+Explanation of Example
+
+Path from (0,0) to (3,3) requires 3 modifications:
+
+Change (0,3) from → to ↓
+
+Change (1,0) from ← to ↓
+
+Change (2,3) from → to ↓
+Thus, minimum cost = 3.
+
+🔹 Approach
+
+This is a graph shortest path problem with weights 0 or 1:
+
+Moving in the indicated direction costs 0.
+
+Changing direction costs 1.
+
+We use 0-1 BFS with a deque:
+
+Push neighbor to front if cost 0
+
+Push neighbor to back if cost 1
+This guarantees finding the minimum cost efficiently.
+
+🔹 Algorithm Steps
+
+Initialize dist[m][n] with infinity (INT_MAX).
+
+Start BFS from (0,0) with dist[0][0] = 0.
+
+For each cell (x,y), check all 4 possible moves:
+
+If grid points correctly → cost = 0.
+
+Otherwise → cost = 1.
+
+Update dist[newX][newY] if a smaller cost is found.
+
+Stop when (m-1, n-1) is reached.
+
+🔹 Time & Space Complexity
+
+Time Complexity: O(m*n)
+Each cell is processed at most once with 4 directions.
+
+Space Complexity: O(m*n)
+For distance matrix and queue.
+
+
+
+***second problem
+The presented C++ program implements a solution to the “Network Becomes Idle” problem, which determines the earliest time at which a network of servers becomes idle. The network consists of a master server and multiple data servers connected via bidirectional message channels. Each data server sends messages to the master server, which replies instantaneously, and resends messages at a frequency determined by the server’s patience value if a reply has not yet been received. The network becomes idle when no messages are in transit and all replies have been received.
+
+The program begins by defining the network structure using a hardcoded adjacency list edges and the data server patience values patience. The number of servers n is determined by the size of the patience array. An adjacency list adj is constructed to represent the network graph, where each server’s connected neighbors are stored. Since the network is undirected, each edge is added bidirectionally.
+
+To compute the shortest paths from the master server (server 0) to all data servers, the program performs a Breadth-First Search (BFS). A distance array dis is initialized with -1 to indicate unvisited servers, and the master server’s distance is set to zero. Using a queue, BFS iteratively explores neighboring servers, updating their distances as one plus the distance of the current server. This ensures that each server’s distance represents the minimum number of edges to reach the master server.
+
+After determining the shortest distances, the program calculates the earliest possible idle time. For each server, the round-trip time round_time is computed as twice the shortest distance to account for the message and reply. If a server’s patience is less than the round-trip time, the last time it sends a message before receiving a reply is calculated using integer division to determine the last multiple of the patience interval before the round-trip completes. The arrival time of the last reply last_arive is then computed as the sum of the last message sent and the round-trip time. The network idle time is determined as the maximum of all servers’ last reply arrivals plus one second, corresponding to the earliest second when no messages remain in transit.
+
+The program outputs the calculated network idle time for the given inputs. For the hardcoded example edges={{0,1},{1,2}} and patience={0,2,1}, the program outputs 8, which correctly reflects the earliest second the network becomes idle.
+
+The algorithm is efficient, with BFS having a time complexity of O(n + m), where n is the number of servers and m is the number of edges. The subsequent loop over all servers is O(n), resulting in an overall complexity of O(n + m). The implementation is robust for standard inputs, although edge cases such as zero patience values for data servers (other than the master) require additional handling to avoid division by zero errors.
+
+In conclusion, the code correctly models the message propagation, resending behavior, and round-trip timing to compute the network idle time. Minor improvements could include more descriptive variable names, handling zero patience safely, and excluding the master server from unnecessary computations to enhance readability and maintainability. Overall, the implementation demonstrates a clear application of BFS and discrete-time simulation principles in network analysis.
